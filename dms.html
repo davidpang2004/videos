@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMS.app 教程 · DMS Tutorials</title>
+<meta name="description" content="DMS 文件管理系统 16 集视频教程：安装、文件夹、文档、OCR、参数、搜索、数据手册、人脸识别、手机、AI 等。">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --text:#1d1d1f; --muted:#6e6e73; --accent:#0a66c2; --border:#e3e3e0; --sel:#e8f1fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141416; --card:#1f1f23; --text:#f2f2f2; --muted:#a1a1a6; --accent:#5aa9ff; --border:#2e2e33; --sel:#1d2a3a; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .layout { display:grid; grid-template-columns: 1fr; gap:20px; align-items:start; }
+  @media (min-width: 900px) { .layout { grid-template-columns: minmax(0,1fr) 340px; } }
+  .player { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; scroll-margin-top:12px; }
+  .player h2 { font-size:1.15rem; margin:0 0 12px; }
+  video { width:100%; border-radius:8px; background:#000; display:block; aspect-ratio:16/9; }
+  .meta { display:flex; flex-wrap:wrap; gap:16px; margin-top:10px; font-size:.9rem; color:var(--muted); align-items:center; }
+  .meta a, .meta button.link { color:var(--accent); text-decoration:none; background:none; border:0; padding:0; font:inherit; cursor:pointer; }
+  .meta a:hover, .meta button.link:hover { text-decoration:underline; }
+  .resume { margin-top:10px; padding:8px 12px; border-radius:8px; background:var(--sel); font-size:.9rem;
+            display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .resume button { border:1px solid var(--accent); color:var(--accent); background:transparent; border-radius:6px; padding:3px 10px; font:inherit; cursor:pointer; }
+  .side { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  @media (min-width: 900px) { .side { position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; } }
+  .side h3 { font-size:.95rem; margin:2px 4px 10px; color:var(--muted); font-weight:600; }
+  #search { width:100%; padding:8px 10px; font:inherit; font-size:16px; border:1px solid var(--border); border-radius:8px;
+            background:var(--bg); color:var(--text); margin-bottom:10px; }
+  .item { display:flex; gap:10px; width:100%; text-align:left; padding:8px; border:0; border-radius:8px;
+          background:transparent; color:var(--text); font:inherit; cursor:pointer; align-items:flex-start; }
+  .item:hover { background:var(--bg); }
+  .item.on { background:var(--sel); }
+  .thumb { position:relative; flex:0 0 120px; aspect-ratio:16/9; border-radius:6px; background:#000 center/cover no-repeat; overflow:hidden; }
+  .thumb .dur { position:absolute; right:4px; bottom:4px; background:rgba(0,0,0,.75); color:#fff; font-size:.72rem; padding:0 4px; border-radius:3px; }
+  .thumb .bar { position:absolute; left:0; bottom:0; height:3px; background:#e53935; }
+  .item .t { font-size:.92rem; line-height:1.35; min-width:0; overflow-wrap:anywhere; }
+  .item .s { font-size:.8rem; color:var(--muted); margin-top:2px; }
+  .empty { color:var(--muted); font-size:.9rem; padding:8px; }
+
+  .banner { background:var(--sel); border-radius:10px; padding:10px 14px; margin:0 0 18px; font-size:.95rem; }
+  .banner a { color:var(--accent); font-weight:600; }
+  .no { font-size:.8rem; color:var(--muted); font-weight:600; }
+  .desc { margin:12px 0 4px; font-size:.95rem; }
+  .chaps { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chaps button { border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:999px; padding:3px 12px; font:inherit; font-size:.85rem; cursor:pointer; }
+  .chaps button:hover { border-color:var(--accent); color:var(--accent); }
+  .chaps b { color:var(--accent); font-weight:600; margin-right:6px; }
+  .nav { display:flex; justify-content:space-between; margin-top:12px; }
+  .nav button { border:1px solid var(--accent); color:var(--accent); background:transparent; border-radius:6px; padding:4px 12px; font:inherit; cursor:pointer; }
+  .nav button:disabled { opacity:.35; cursor:default; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DMS.app 使用教程 · DMS Tutorials</h1>
+  <p class="sub">16 short videos, in order — Chinese narration, English captions. 共 16 集，按顺序观看；中文讲解，英文字幕。</p>
+  <p class="banner" id="bili" hidden>🇨🇳 中国大陆用户如果这里播放缓慢，请看 <a id="biliLink" target="_blank" rel="noopener">Bilibili 合集 →</a></p>
+  <div class="layout">
+    <section class="player" id="player">
+      <div class="no" id="pno"></div>
+      <h2 id="ptitle"></h2>
+      <video id="video" controls preload="metadata" playsinline></video>
+      <div class="resume" id="resume" hidden>
+        <span id="resumeText"></span>
+        <button id="resumeYes">Continue · 继续</button>
+        <button id="resumeNo">Start over · 从头</button>
+      </div>
+      <p class="desc" id="pdesc"></p>
+      <div class="chaps" id="chaps"></div>
+      <div class="meta">
+        <button class="link" id="copy">🔗 Copy link to this video · 复制本视频链接</button>
+        <a id="dl" download>⬇ Download · 下载</a>
+      </div>
+      <div class="nav"><button id="prev">← 上一集 Previous</button><button id="next">下一集 Next →</button></div>
+    </section>
+    <aside class="side">
+      <h3 id="count"></h3>
+      <div id="list"></div>
+    </aside>
+  </div>
+  <footer>DMS.app · 文件管理系统 · <a href="./">All class videos · 全部课程视频</a></footer>
+</main>
+<script>
+  const BILIBILI = "";   // Bilibili 合集 URL — banner shows once this is filled in
+  const VIDEOS = [
+ {
+  "id": "dms00",
+  "file": "DMS00-Install.mp4",
+  "poster": "DMS00-Install.jpg",
+  "no": "安装篇 · Getting started",
+  "zh": "安装与首次运行",
+  "en": "Installing DMS and first run",
+  "desc": "从压缩包开始，在 Windows 和 Mac 上安装 DMS：解压、第一次运行时的安全警告、怎样解除警告继续运行，以及 Mac 提示“已损坏”时的处理方法和首次启动选择项目。对应《用户手册》第 1 章。",
+  "chapters": [
+   [
+    10,
+    "Windows：解压"
+   ],
+   [
+    35,
+    "Windows：安全警告"
+   ],
+   [
+    62,
+    "Windows：解除锁定"
+   ],
+   [
+    92,
+    "Mac：解压与安装"
+   ],
+   [
+    118,
+    "Mac：允许打开"
+   ],
+   [
+    162,
+    "Mac：提示已损坏"
+   ],
+   [
+    200,
+    "首次启动"
+   ]
+  ],
+  "dur": "3:57"
+ },
+ {
+  "id": "dms01",
+  "file": "DMS01-Interface.mp4",
+  "poster": "DMS01-Interface.jpg",
+  "no": "第 1 集 · Episode 1",
+  "zh": "界面介绍",
+  "en": "A tour of the DMS window",
+  "desc": "逐个认识 DMS 文件管理系统主界面上的每一个区域和按钮：顶部标题栏、左侧四个标签、树形工具栏、文件夹信息与描述面板、文档操作按钮、批量工具和文档卡片。对应《用户手册》第 2 章。",
+  "chapters": [
+   [
+    9,
+    "整体布局"
+   ],
+   [
+    23,
+    "顶部标题栏"
+   ],
+   [
+    69,
+    "左侧四个标签"
+   ],
+   [
+    96,
+    "树形工具栏"
+   ],
+   [
+    215,
+    "树形文件夹"
+   ],
+   [
+    234,
+    "文件夹信息"
+   ],
+   [
+    253,
+    "描述面板"
+   ],
+   [
+    308,
+    "文档操作按钮"
+   ],
+   [
+    356,
+    "批量工具"
+   ],
+   [
+    410,
+    "文档卡片"
+   ],
+   [
+    467,
+    "预览"
+   ]
+  ],
+  "dur": "8:12"
+ },
+ {
+  "id": "dms02",
+  "file": "DMS02-Folders.mp4",
+  "poster": "DMS02-Folders.jpg",
+  "no": "第 2 集 · Episode 2",
+  "zh": "文件夹管理",
+  "en": "Managing folders",
+  "desc": "新建、重命名、排序、移动和删除文件夹；序列号、到期日、文件夹参数和登录信息；文件夹描述、文本树、多选与隐藏、找回已删除的文件夹、设为照片根目录。对应《用户手册》第 3 章。",
+  "chapters": [
+   [
+    15,
+    "新建文件夹"
+   ],
+   [
+    55,
+    "右键菜单"
+   ],
+   [
+    86,
+    "重命名"
+   ],
+   [
+    98,
+    "排序与移动"
+   ],
+   [
+    120,
+    "序列号与编辑"
+   ],
+   [
+    151,
+    "登录信息"
+   ],
+   [
+    196,
+    "文件夹描述"
+   ],
+   [
+    209,
+    "文本树"
+   ],
+   [
+    236,
+    "多选与隐藏"
+   ],
+   [
+    278,
+    "删除与找回"
+   ],
+   [
+    313,
+    "照片根目录"
+   ]
+  ],
+  "dur": "5:57"
+ },
+ {
+  "id": "dms03",
+  "file": "DMS03-Documents.mp4",
+  "poster": "DMS03-Documents.jpg",
+  "no": "第 3 集 · Episode 3",
+  "zh": "上传和管理文档",
+  "en": "Uploading and managing documents",
+  "desc": "上传文件并按拍摄日期自动归档到年/月文件夹、重复文件检测、上传整个文件夹的三种方式、粘贴截图、链接和移动文档、文档查看器的每个按钮、缩略图视图与图标大小、多选与批量重命名。对应《用户手册》第 4 章。",
+  "chapters": [
+   [
+    12,
+    "上传文件"
+   ],
+   [
+    79,
+    "上传 PDF"
+   ],
+   [
+    109,
+    "重复文件检测"
+   ],
+   [
+    136,
+    "上传文件夹"
+   ],
+   [
+    180,
+    "粘贴截图"
+   ],
+   [
+    203,
+    "链接与移动"
+   ],
+   [
+    245,
+    "查看文档"
+   ],
+   [
+    321,
+    "缩略图视图"
+   ],
+   [
+    367,
+    "批量操作"
+   ]
+  ],
+  "dur": "7:01"
+ },
+ {
+  "id": "dms04",
+  "file": "DMS04-OCR.mp4",
+  "poster": "DMS04-OCR.jpg",
+  "no": "第 4 集 · Episode 4",
+  "zh": "OCR 文字识别与翻译",
+  "en": "OCR text recognition and translation",
+  "desc": "从照片、扫描件和 PDF 里提取文字：三种识别方法、编辑和保存识别结果、在文档内查找文字、保持版式翻译 PDF 并修改译文、搜索文档内的文字，以及在 Mac 和 Windows 上安装 OCR 软件。对应《用户手册》第 5 章。",
+  "chapters": [
+   [
+    13,
+    "OCR 工作原理"
+   ],
+   [
+    44,
+    "识别照片"
+   ],
+   [
+    102,
+    "扫描件"
+   ],
+   [
+    125,
+    "查找文字"
+   ],
+   [
+    141,
+    "文本层 PDF"
+   ],
+   [
+    163,
+    "翻译文档"
+   ],
+   [
+    229,
+    "编辑译文"
+   ],
+   [
+    255,
+    "搜索文档内文字"
+   ],
+   [
+    297,
+    "安装 OCR 软件"
+   ]
+  ],
+  "dur": "5:47"
+ },
+ {
+  "id": "dms05",
+  "file": "DMS05-Parameters.mp4",
+  "poster": "DMS05-Parameters.jpg",
+  "no": "第 5 集 · Episode 5",
+  "zh": "关键参数与趋势图",
+  "en": "Key parameters and trend charts",
+  "desc": "从文档里提取关键参数（如体重、血压、余额），管理全局关键参数，用趋势图看数值随时间的变化，用文件夹参数筛选账户，以及配置 AI 辅助提取。对应《用户手册》第 6 章。",
+  "chapters": [
+   [
+    12,
+    "什么是关键参数"
+   ],
+   [
+    45,
+    "全局关键参数"
+   ],
+   [
+    72,
+    "提取参数"
+   ],
+   [
+    129,
+    "趋势图"
+   ],
+   [
+    163,
+    "文件夹参数"
+   ],
+   [
+    192,
+    "文件夹筛选"
+   ],
+   [
+    224,
+    "AI 辅助提取"
+   ]
+  ],
+  "dur": "4:34"
+ },
+ {
+  "id": "dms06",
+  "file": "DMS06-Search.mp4",
+  "poster": "DMS06-Search.jpg",
+  "no": "第 6 集 · Episode 6",
+  "zh": "搜索文档",
+  "en": "Searching documents",
+  "desc": "关键词搜索、多个词的三种匹配方式（任一包含 / 全部包含 / 整句匹配）、按文件夹缩小范围、搜索文档内的文字、打开结果并跳转到命中的那一页、双击定位到文件夹，以及 AI 问答。对应《用户手册》第 7 章。",
+  "chapters": [
+   [
+    10,
+    "基本搜索"
+   ],
+   [
+    40,
+    "多词匹配"
+   ],
+   [
+    83,
+    "按文件夹筛选"
+   ],
+   [
+    95,
+    "搜索文档内文字"
+   ],
+   [
+    131,
+    "打开和定位"
+   ],
+   [
+    166,
+    "更多选项"
+   ]
+  ],
+  "dur": "3:20"
+ },
+ {
+  "id": "dms07",
+  "file": "DMS07-Databook.mp4",
+  "poster": "DMS07-Databook.jpg",
+  "no": "第 7 集 · Episode 7",
+  "zh": "生成数据手册",
+  "en": "Building a databook",
+  "desc": "把选好的文档合并成一份带封面、目录、书签和页码的 PDF；按文件夹结构自动生成可编辑的 Word；以及照片配说明的并排手册。对应《用户手册》第 8 章。",
+  "chapters": [
+   [
+    14,
+    "三种方式"
+   ],
+   [
+    29,
+    "手动选择（PDF）"
+   ],
+   [
+    117,
+    "按文件夹生成（Word）"
+   ],
+   [
+    150,
+    "并排手册"
+   ]
+  ],
+  "dur": "3:23"
+ },
+ {
+  "id": "dms08",
+  "file": "DMS08-Merge.mp4",
+  "poster": "DMS08-Merge.jpg",
+  "no": "第 8 集 · Episode 8",
+  "zh": "合并文档与转换 PDF",
+  "en": "Merging and converting to PDF",
+  "desc": "把一个文件夹里的多份文档合并成一个 PDF、连同子文件夹里的照片一起合并，以及把照片批量转换为 PDF。对应《用户手册》第 9 章和 4.10 节。",
+  "chapters": [
+   [
+    13,
+    "合并文档"
+   ],
+   [
+    68,
+    "包含子文件夹"
+   ],
+   [
+    115,
+    "转换为 PDF"
+   ]
+  ],
+  "dur": "2:39"
+ },
+ {
+  "id": "dms09",
+  "file": "DMS09-Faces.mp4",
+  "poster": "DMS09-Faces.jpg",
+  "no": "第 9 集 · Episode 9",
+  "zh": "人脸识别",
+  "en": "Face recognition",
+  "desc": "安装人脸识别组件、在照片里标记家人、按人物浏览照片，以及让 DMS 在更多文件夹里自动找出某个人的照片。对应《用户手册》第 10 章。",
+  "chapters": [
+   [
+    12,
+    "安装组件"
+   ],
+   [
+    42,
+    "标记人脸"
+   ],
+   [
+    108,
+    "按人物浏览"
+   ],
+   [
+    118,
+    "自动识别"
+   ]
+  ],
+  "dur": "3:14"
+ },
+ {
+  "id": "dms10",
+  "file": "DMS10-Phone.mp4",
+  "poster": "DMS10-Phone.jpg",
+  "no": "第 10 集 · Episode 10",
+  "zh": "手机上传与交换文件",
+  "en": "Phone and computer",
+  "desc": "用数据线导入 iPhone 照片、用 Wi-Fi 从手机上传 PDF、在手机上浏览文档并添加描述、把电脑上的文件发到手机，以及把单个文档发送到手机。对应《用户手册》4.19 节和第 11 章。",
+  "chapters": [
+   [
+    15,
+    "交换窗口"
+   ],
+   [
+    31,
+    "数据线导入照片"
+   ],
+   [
+    65,
+    "Wi-Fi 上传文件"
+   ],
+   [
+    110,
+    "在手机上添加描述"
+   ],
+   [
+    153,
+    "发送到手机"
+   ],
+   [
+    189,
+    "发送单个文档"
+   ]
+  ],
+  "dur": "3:48"
+ },
+ {
+  "id": "dms11",
+  "file": "DMS11-Projects.mp4",
+  "poster": "DMS11-Projects.jpg",
+  "no": "第 11 集 · Episode 11",
+  "zh": "项目：备份、导入与合并",
+  "en": "Projects: backup, import and combine",
+  "desc": "备份整个项目或部分文件夹、用 ZIP 按文件名批量导入文档、用层级文件一次建好文件夹树、把另一个项目合并进来，以及同时打开多个项目。对应《用户手册》第 12、16、17 章。",
+  "chapters": [
+   [
+    11,
+    "备份项目"
+   ],
+   [
+    69,
+    "ZIP 批量导入"
+   ],
+   [
+    104,
+    "层级导入"
+   ],
+   [
+    152,
+    "合并项目"
+   ],
+   [
+    194,
+    "多个项目"
+   ]
+  ],
+  "dur": "3:45"
+ },
+ {
+  "id": "dms12",
+  "file": "DMS12-SideBySide.mp4",
+  "poster": "DMS12-SideBySide.jpg",
+  "no": "第 12 集 · Episode 12",
+  "zh": "并排网页与在线表单",
+  "en": "Side by Side web pages and online forms",
+  "desc": "把照片和描述做成可以播放视频的网页、在网页里加入预订或登记表单、不同照片用不同表单、表单的语音输入，以及发布到 GitHub 和取回表单资料。对应《用户手册》8.4–8.6 节。",
+  "chapters": [
+   [
+    13,
+    "生成网页"
+   ],
+   [
+    39,
+    "在线表单"
+   ],
+   [
+    95,
+    "不同照片不同表单"
+   ],
+   [
+    122,
+    "打开网页"
+   ],
+   [
+    157,
+    "发布与取回资料"
+   ]
+  ],
+  "dur": "3:17"
+ },
+ {
+  "id": "dms13",
+  "file": "DMS13-Similar.mp4",
+  "poster": "DMS13-Similar.jpg",
+  "no": "第 13 集 · Episode 13",
+  "zh": "查找相似照片",
+  "en": "Finding similar photos",
+  "desc": "找出连拍和重复的照片、用一张照片去找相似的照片、搜索电脑或移动硬盘上的文件夹并导入 DMS，以及把整个文件夹的相似照片自动分组。对应《用户手册》4.12 节。",
+  "chapters": [
+   [
+    13,
+    "检测相似照片"
+   ],
+   [
+    55,
+    "用样本查找"
+   ],
+   [
+    118,
+    "电脑上的文件夹"
+   ],
+   [
+    160,
+    "文件夹分组"
+   ]
+  ],
+  "dur": "3:20"
+ },
+ {
+  "id": "dms14",
+  "file": "DMS14-AskAI.mp4",
+  "poster": "DMS14-AskAI.jpg",
+  "no": "第 14 集 · Episode 14",
+  "zh": "问 AI 与图标视图",
+  "en": "Ask AI and icon view",
+  "desc": "让 AI 一次读取整个文件夹的文档来回答问题、整理成 PDF 交给 ChatGPT 等工具，就单份文档提问，以及图标视图、弹出窗口和批量加前缀。对应《用户手册》4.9 节、第 18、19 章。",
+  "chapters": [
+   [
+    11,
+    "文件夹问 AI"
+   ],
+   [
+    78,
+    "单个文档提问"
+   ],
+   [
+    95,
+    "图标视图"
+   ],
+   [
+    115,
+    "弹出窗口"
+   ]
+  ],
+  "dur": "2:47"
+ },
+ {
+  "id": "dms15",
+  "file": "DMS15-Memoir.mp4",
+  "poster": "DMS15-Memoir.jpg",
+  "no": "第 15 集 · Episode 15",
+  "zh": "用照片写传记与回忆录",
+  "en": "Writing a life story from photos",
+  "desc": "一张照片一段故事：用语音讲述每张照片背后的故事，用 AI 整理润色，再用数据手册的并排手册，一键生成“照片 + 故事”的传记或活动回忆录初稿。",
+  "chapters": [
+   [
+    13,
+    "一张照片一段故事"
+   ],
+   [
+    37,
+    "语音讲述"
+   ],
+   [
+    55,
+    "AI 润色"
+   ],
+   [
+    84,
+    "生成传记初稿"
+   ]
+  ],
+  "dur": "2:24"
+ }
+];
+
+  const $ = (id) => document.getElementById(id);
+  const video = $("video"), list = $("list");
+  const src = (f) => "videos/" + encodeURIComponent(f);
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem("cv:" + k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem("cv:" + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  const fmt = (s) => { s = Math.floor(s); const m = Math.floor(s / 60), x = s % 60; return m + ":" + String(x).padStart(2, "0"); };
+  if (BILIBILI) { $("biliLink").href = BILIBILI; $("bili").hidden = false; }
+  let current = null;
+
+  function renderList() {
+    $("count").textContent = `${VIDEOS.length} episodes · 共 ${VIDEOS.length} 集`;
+    list.textContent = "";
+    for (const v of VIDEOS) {
+      const p = store.get(v.id) || {};
+      const b = document.createElement("button");
+      b.className = "item" + (current && current.id === v.id ? " on" : "");
+      b.innerHTML = `<div class="thumb"><span class="dur"></span></div><div><div class="s no"></div><div class="t"></div><div class="s en"></div><div class="s st"></div></div>`;
+      b.querySelector(".thumb").style.backgroundImage = `url("${src(v.poster)}")`;
+      b.querySelector(".dur").textContent = v.dur;
+      if (p.t && p.d && !p.done) b.querySelector(".thumb").insertAdjacentHTML("beforeend", `<span class="bar" style="width:${Math.min(100, p.t / p.d * 100)}%"></span>`);
+      b.querySelector(".no").textContent = v.no;
+      b.querySelector(".t").textContent = v.zh;
+      b.querySelector(".en").textContent = v.en;
+      b.querySelector(".st").textContent = p.done ? "✓ Watched · 已看完" : (p.t > 5 ? `Stopped at ${fmt(p.t)} · 看到 ${fmt(p.t)}` : "");
+      b.onclick = () => { select(v, true); $("player").scrollIntoView({ behavior: "smooth" }); };
+      list.appendChild(b);
+    }
+  }
+
+  function select(v, autoplay) {
+    current = v;
+    const i = VIDEOS.indexOf(v);
+    $("pno").textContent = v.no;
+    $("ptitle").textContent = v.zh + " · " + v.en;
+    $("pdesc").textContent = v.desc;
+    video.src = src(v.file);
+    video.poster = src(v.poster);
+    $("dl").href = src(v.file);
+    const ch = $("chaps"); ch.textContent = "";
+    for (const [t, name] of v.chapters) {
+      const b = document.createElement("button");
+      b.innerHTML = "<b></b><span></span>";
+      b.querySelector("b").textContent = fmt(t); b.querySelector("span").textContent = name;
+      b.onclick = () => { $("resume").hidden = true; video.currentTime = t; video.play().catch(() => {}); };
+      ch.appendChild(b);
+    }
+    $("prev").disabled = i === 0; $("next").disabled = i === VIDEOS.length - 1;
+    if (location.hash !== "#" + v.id) history.replaceState(null, "", "#" + v.id);
+    document.title = v.no + " " + v.zh + " · DMS 教程";
+    const p = store.get(v.id) || {};
+    const box = $("resume");
+    if (p.t > 5 && !p.done) {
+      $("resumeText").textContent = `You stopped at ${fmt(p.t)} · 上次看到 ${fmt(p.t)}`;
+      box.hidden = false;
+      $("resumeYes").onclick = () => { box.hidden = true; video.currentTime = p.t; video.play().catch(() => {}); };
+      $("resumeNo").onclick = () => { box.hidden = true; video.currentTime = 0; video.play().catch(() => {}); };
+    } else { box.hidden = true; if (autoplay) video.play().catch(() => {}); }
+    renderList();
+  }
+  $("prev").onclick = () => { const i = VIDEOS.indexOf(current); if (i > 0) select(VIDEOS[i - 1], true); };
+  $("next").onclick = () => { const i = VIDEOS.indexOf(current); if (i < VIDEOS.length - 1) select(VIDEOS[i + 1], true); };
+
+  let lastSave = 0;
+  video.addEventListener("timeupdate", () => {
+    if (!current || Date.now() - lastSave < 3000 || !video.duration) return;
+    lastSave = Date.now();
+    const prev = store.get(current.id) || {};
+    store.set(current.id, { t: video.currentTime, d: video.duration, done: prev.done || video.currentTime > video.duration - 15 });
+  });
+  video.addEventListener("ended", () => { if (current) { store.set(current.id, { t: 0, d: video.duration, done: true }); renderList(); } });
+  video.addEventListener("pause", () => renderList());
+
+  $("copy").onclick = async () => {
+    const url = location.href.split("#")[0] + "#" + current.id;
+    try { await navigator.clipboard.writeText(url); $("copy").textContent = "✓ Link copied · 已复制"; }
+    catch (e) { prompt("Copy this link · 复制此链接", url); }
+    setTimeout(() => { $("copy").textContent = "🔗 Copy link to this video · 复制本视频链接"; }, 2000);
+  };
+  const fromHash = () => VIDEOS.find((v) => "#" + v.id === location.hash);
+  window.addEventListener("hashchange", () => { const v = fromHash(); if (v && v !== current) select(v, false); });
+  select(fromHash() || VIDEOS[0], false);
+</script>
+</body>
+</html>
