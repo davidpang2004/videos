@@ -56,17 +56,24 @@
   .nav button { border:1px solid var(--accent); color:var(--accent); background:transparent; border-radius:6px; padding:4px 12px; font:inherit; cursor:pointer; }
   .nav button:disabled { opacity:.35; cursor:default; }
   footer { color:var(--muted); font-size:.85rem; margin-top:24px; }
+  .lang { display:inline-flex; border:1px solid var(--accent); border-radius:8px; overflow:hidden; margin:0 0 10px; }
+  .lang button { border:0; background:transparent; color:var(--accent); padding:5px 14px; font:inherit; font-size:.9rem; cursor:pointer; }
+  .lang button + button { border-left:1px solid var(--accent); }
+  .lang button.on { background:var(--accent); color:#fff; }
 </style>
 </head>
 <body>
 <main>
   <h1>DMS.app 使用教程 · DMS Tutorials</h1>
-  <p class="sub">16 short videos, in order — Chinese narration, English captions. 共 16 集，按顺序观看；中文讲解，英文字幕。</p>
+  <p class="sub">16 short videos, in order — choose Chinese or English narration. 共 16 集，按顺序观看；可选中文或英文解说。</p>
   <p class="banner" id="bili" hidden>🇨🇳 中国大陆用户如果这里播放缓慢，请看 <a id="biliLink" target="_blank" rel="noopener">Bilibili 合集 →</a></p>
   <div class="layout">
     <section class="player" id="player">
       <div class="no" id="pno"></div>
       <h2 id="ptitle"></h2>
+      <div class="lang" id="lang" role="group" aria-label="Narration language · 解说语言">
+        <button data-l="zh">中文解说</button><button data-l="en">English narration</button>
+      </div>
       <video id="video" controls preload="metadata" playsinline></video>
       <div class="resume" id="resume" hidden>
         <span id="resumeText"></span>
@@ -101,35 +108,43 @@
   "desc": "从压缩包开始，在 Windows 和 Mac 上安装 DMS：解压、第一次运行时的安全警告、怎样解除警告继续运行，以及 Mac 提示“已损坏”时的处理方法和首次启动选择项目。对应《用户手册》第 1 章。",
   "chapters": [
    [
-    10,
-    "Windows：解压"
+    11,
+    "Windows：解压",
+    "Windows: unzipping"
    ],
    [
-    35,
-    "Windows：安全警告"
+    36,
+    "Windows：安全警告",
+    "Windows: security warning"
    ],
    [
-    62,
-    "Windows：解除锁定"
+    64,
+    "Windows：解除锁定",
+    "Windows: unblocking"
    ],
    [
-    92,
-    "Mac：解压与安装"
+    95,
+    "Mac：解压与安装",
+    "Mac: unzipping and installing"
    ],
    [
-    118,
-    "Mac：允许打开"
+    121,
+    "Mac：允许打开",
+    "Mac: allowing it to open"
    ],
    [
-    162,
-    "Mac：提示已损坏"
+    168,
+    "Mac：提示已损坏",
+    "Mac: \"damaged\" message"
    ],
    [
-    200,
-    "首次启动"
+    206,
+    "首次启动",
+    "First launch"
    ]
   ],
-  "dur": "3:57"
+  "dur": "4:04",
+  "file_en": "DMS00-Install-EN.mp4"
  },
  {
   "id": "dms01",
@@ -142,50 +157,62 @@
   "chapters": [
    [
     9,
-    "整体布局"
+    "整体布局",
+    "Overall layout"
    ],
    [
-    23,
-    "顶部标题栏"
+    25,
+    "顶部标题栏",
+    "Title bar"
    ],
    [
-    69,
-    "左侧四个标签"
+    75,
+    "左侧四个标签",
+    "The four sidebar tabs"
    ],
    [
-    96,
-    "树形工具栏"
+    104,
+    "树形工具栏",
+    "Tree toolbar"
    ],
    [
-    215,
-    "树形文件夹"
+    227,
+    "树形文件夹",
+    "The folder tree"
    ],
    [
-    234,
-    "文件夹信息"
+    246,
+    "文件夹信息",
+    "Folder information"
    ],
    [
-    253,
-    "描述面板"
+    265,
+    "描述面板",
+    "Description panel"
    ],
    [
-    308,
-    "文档操作按钮"
+    321,
+    "文档操作按钮",
+    "Document buttons"
    ],
    [
-    356,
-    "批量工具"
+    371,
+    "批量工具",
+    "Batch tools"
    ],
    [
-    410,
-    "文档卡片"
+    426,
+    "文档卡片",
+    "Document cards"
    ],
    [
-    467,
-    "预览"
+    487,
+    "预览",
+    "Preview"
    ]
   ],
-  "dur": "8:12"
+  "dur": "8:32",
+  "file_en": "DMS01-Interface-EN.mp4"
  },
  {
   "id": "dms02",
@@ -198,50 +225,62 @@
   "chapters": [
    [
     15,
-    "新建文件夹"
+    "新建文件夹",
+    "New folders"
    ],
    [
-    55,
-    "右键菜单"
+    56,
+    "右键菜单",
+    "Right-click menu"
    ],
    [
-    86,
-    "重命名"
+    89,
+    "重命名",
+    "Renaming"
    ],
    [
-    98,
-    "排序与移动"
+    101,
+    "排序与移动",
+    "Ordering and moving"
    ],
    [
-    120,
-    "序列号与编辑"
+    123,
+    "序列号与编辑",
+    "Serial numbers and editing"
    ],
    [
-    151,
-    "登录信息"
+    155,
+    "登录信息",
+    "Login details"
    ],
    [
-    196,
-    "文件夹描述"
+    202,
+    "文件夹描述",
+    "Folder description"
    ],
    [
-    209,
-    "文本树"
+    215,
+    "文本树",
+    "Text tree"
    ],
    [
-    236,
-    "多选与隐藏"
+    243,
+    "多选与隐藏",
+    "Selecting and hiding"
    ],
    [
-    278,
-    "删除与找回"
+    288,
+    "删除与找回",
+    "Deleting and restoring"
    ],
    [
-    313,
-    "照片根目录"
+    322,
+    "照片根目录",
+    "Photo root folder"
    ]
   ],
-  "dur": "5:57"
+  "dur": "6:07",
+  "file_en": "DMS02-Folders-EN.mp4"
  },
  {
   "id": "dms03",
@@ -254,42 +293,52 @@
   "chapters": [
    [
     12,
-    "上传文件"
+    "上传文件",
+    "Uploading files"
    ],
    [
-    79,
-    "上传 PDF"
+    83,
+    "上传 PDF",
+    "Uploading a PDF"
    ],
    [
-    109,
-    "重复文件检测"
+    113,
+    "重复文件检测",
+    "Duplicate check"
    ],
    [
-    136,
-    "上传文件夹"
+    141,
+    "上传文件夹",
+    "Uploading a folder"
    ],
    [
-    180,
-    "粘贴截图"
+    187,
+    "粘贴截图",
+    "Pasting a screenshot"
    ],
    [
-    203,
-    "链接与移动"
+    213,
+    "链接与移动",
+    "Linking and moving"
    ],
    [
-    245,
-    "查看文档"
+    256,
+    "查看文档",
+    "Viewing a document"
    ],
    [
-    321,
-    "缩略图视图"
+    336,
+    "缩略图视图",
+    "Thumbnail view"
    ],
    [
-    367,
-    "批量操作"
+    384,
+    "批量操作",
+    "Batch actions"
    ]
   ],
-  "dur": "7:01"
+  "dur": "7:19",
+  "file_en": "DMS03-Documents-EN.mp4"
  },
  {
   "id": "dms04",
@@ -302,42 +351,52 @@
   "chapters": [
    [
     13,
-    "OCR 工作原理"
+    "OCR 工作原理",
+    "How OCR works"
    ],
    [
-    44,
-    "识别照片"
+    47,
+    "识别照片",
+    "Reading a photo"
    ],
    [
-    102,
-    "扫描件"
+    108,
+    "扫描件",
+    "Scanned documents"
    ],
    [
-    125,
-    "查找文字"
+    132,
+    "查找文字",
+    "Find text"
    ],
    [
-    141,
-    "文本层 PDF"
+    148,
+    "文本层 PDF",
+    "PDFs with a text layer"
    ],
    [
-    163,
-    "翻译文档"
+    172,
+    "翻译文档",
+    "Translating a document"
    ],
    [
-    229,
-    "编辑译文"
+    244,
+    "编辑译文",
+    "Editing the translation"
    ],
    [
-    255,
-    "搜索文档内文字"
+    275,
+    "搜索文档内文字",
+    "Searching inside documents"
    ],
    [
-    297,
-    "安装 OCR 软件"
+    321,
+    "安装 OCR 软件",
+    "Installing OCR software"
    ]
   ],
-  "dur": "5:47"
+  "dur": "6:11",
+  "file_en": "DMS04-OCR-EN.mp4"
  },
  {
   "id": "dms05",
@@ -349,35 +408,43 @@
   "desc": "从文档里提取关键参数（如体重、血压、余额），管理全局关键参数，用趋势图看数值随时间的变化，用文件夹参数筛选账户，以及配置 AI 辅助提取。对应《用户手册》第 6 章。",
   "chapters": [
    [
-    12,
-    "什么是关键参数"
+    13,
+    "什么是关键参数",
+    "What key parameters are"
    ],
    [
-    45,
-    "全局关键参数"
+    48,
+    "全局关键参数",
+    "Global key parameters"
    ],
    [
-    72,
-    "提取参数"
+    77,
+    "提取参数",
+    "Extracting parameters"
    ],
    [
-    129,
-    "趋势图"
+    140,
+    "趋势图",
+    "Trend plot"
    ],
    [
-    163,
-    "文件夹参数"
+    177,
+    "文件夹参数",
+    "Folder parameters"
    ],
    [
-    192,
-    "文件夹筛选"
+    208,
+    "文件夹筛选",
+    "Folder filter"
    ],
    [
-    224,
-    "AI 辅助提取"
+    242,
+    "AI 辅助提取",
+    "AI-assisted extraction"
    ]
   ],
-  "dur": "4:34"
+  "dur": "4:54",
+  "file_en": "DMS05-Parameters-EN.mp4"
  },
  {
   "id": "dms06",
@@ -389,31 +456,38 @@
   "desc": "关键词搜索、多个词的三种匹配方式（任一包含 / 全部包含 / 整句匹配）、按文件夹缩小范围、搜索文档内的文字、打开结果并跳转到命中的那一页、双击定位到文件夹，以及 AI 问答。对应《用户手册》第 7 章。",
   "chapters": [
    [
-    10,
-    "基本搜索"
+    12,
+    "基本搜索",
+    "Basic search"
    ],
    [
-    40,
-    "多词匹配"
+    44,
+    "多词匹配",
+    "Several words"
    ],
    [
-    83,
-    "按文件夹筛选"
+    89,
+    "按文件夹筛选",
+    "Filter by folder"
    ],
    [
-    95,
-    "搜索文档内文字"
+    102,
+    "搜索文档内文字",
+    "Searching inside documents"
    ],
    [
-    131,
-    "打开和定位"
+    141,
+    "打开和定位",
+    "Opening and locating"
    ],
    [
-    166,
-    "更多选项"
+    176,
+    "更多选项",
+    "More options"
    ]
   ],
-  "dur": "3:20"
+  "dur": "3:33",
+  "file_en": "DMS06-Search-EN.mp4"
  },
  {
   "id": "dms07",
@@ -426,22 +500,27 @@
   "chapters": [
    [
     14,
-    "三种方式"
+    "三种方式",
+    "Three ways"
    ],
    [
-    29,
-    "手动选择（PDF）"
+    30,
+    "手动选择（PDF）",
+    "Manual selection (PDF)"
    ],
    [
-    117,
-    "按文件夹生成（Word）"
+    124,
+    "按文件夹生成（Word）",
+    "By folder (Word)"
    ],
    [
-    150,
-    "并排手册"
+    157,
+    "并排手册",
+    "Side-by-side book"
    ]
   ],
-  "dur": "3:23"
+  "dur": "3:31",
+  "file_en": "DMS07-Databook-EN.mp4"
  },
  {
   "id": "dms08",
@@ -453,19 +532,23 @@
   "desc": "把一个文件夹里的多份文档合并成一个 PDF、连同子文件夹里的照片一起合并，以及把照片批量转换为 PDF。对应《用户手册》第 9 章和 4.10 节。",
   "chapters": [
    [
-    13,
-    "合并文档"
+    14,
+    "合并文档",
+    "Merging documents"
    ],
    [
-    68,
-    "包含子文件夹"
+    70,
+    "包含子文件夹",
+    "Including subfolders"
    ],
    [
-    115,
-    "转换为 PDF"
+    118,
+    "转换为 PDF",
+    "Converting to PDF"
    ]
   ],
-  "dur": "2:39"
+  "dur": "2:44",
+  "file_en": "DMS08-Merge-EN.mp4"
  },
  {
   "id": "dms09",
@@ -477,23 +560,28 @@
   "desc": "安装人脸识别组件、在照片里标记家人、按人物浏览照片，以及让 DMS 在更多文件夹里自动找出某个人的照片。对应《用户手册》第 10 章。",
   "chapters": [
    [
-    12,
-    "安装组件"
+    13,
+    "安装组件",
+    "Installing the component"
    ],
    [
-    42,
-    "标记人脸"
+    48,
+    "标记人脸",
+    "Tagging faces"
    ],
    [
-    108,
-    "按人物浏览"
+    122,
+    "按人物浏览",
+    "Browsing by person"
    ],
    [
-    118,
-    "自动识别"
+    133,
+    "自动识别",
+    "Automatic recognition"
    ]
   ],
-  "dur": "3:14"
+  "dur": "3:33",
+  "file_en": "DMS09-Faces-EN.mp4"
  },
  {
   "id": "dms10",
@@ -506,30 +594,37 @@
   "chapters": [
    [
     15,
-    "交换窗口"
+    "交换窗口",
+    "The exchange window"
    ],
    [
     31,
-    "数据线导入照片"
+    "数据线导入照片",
+    "Importing photos by cable"
    ],
    [
-    65,
-    "Wi-Fi 上传文件"
+    67,
+    "Wi-Fi 上传文件",
+    "Uploading files over Wi-Fi"
    ],
    [
-    110,
-    "在手机上添加描述"
+    115,
+    "在手机上添加描述",
+    "Adding descriptions on the phone"
    ],
    [
-    153,
-    "发送到手机"
+    158,
+    "发送到手机",
+    "Sending to the phone"
    ],
    [
-    189,
-    "发送单个文档"
+    195,
+    "发送单个文档",
+    "Sending one document"
    ]
   ],
-  "dur": "3:48"
+  "dur": "3:59",
+  "file_en": "DMS10-Phone-EN.mp4"
  },
  {
   "id": "dms11",
@@ -541,27 +636,33 @@
   "desc": "备份整个项目或部分文件夹、用 ZIP 按文件名批量导入文档、用层级文件一次建好文件夹树、把另一个项目合并进来，以及同时打开多个项目。对应《用户手册》第 12、16、17 章。",
   "chapters": [
    [
-    11,
-    "备份项目"
+    12,
+    "备份项目",
+    "Backing up a project"
    ],
    [
-    69,
-    "ZIP 批量导入"
+    74,
+    "ZIP 批量导入",
+    "Bulk import from ZIP"
    ],
    [
-    104,
-    "层级导入"
+    111,
+    "层级导入",
+    "Hierarchy import"
    ],
    [
-    152,
-    "合并项目"
+    161,
+    "合并项目",
+    "Combining projects"
    ],
    [
-    194,
-    "多个项目"
+    204,
+    "多个项目",
+    "Several projects"
    ]
   ],
-  "dur": "3:45"
+  "dur": "3:57",
+  "file_en": "DMS11-Projects-EN.mp4"
  },
  {
   "id": "dms12",
@@ -573,27 +674,33 @@
   "desc": "把照片和描述做成可以播放视频的网页、在网页里加入预订或登记表单、不同照片用不同表单、表单的语音输入，以及发布到 GitHub 和取回表单资料。对应《用户手册》8.4–8.6 节。",
   "chapters": [
    [
-    13,
-    "生成网页"
+    14,
+    "生成网页",
+    "Making the web page"
    ],
    [
-    39,
-    "在线表单"
+    40,
+    "在线表单",
+    "Online forms"
    ],
    [
-    95,
-    "不同照片不同表单"
+    99,
+    "不同照片不同表单",
+    "A form per photo"
    ],
    [
-    122,
-    "打开网页"
+    128,
+    "打开网页",
+    "Opening the page"
    ],
    [
-    157,
-    "发布与取回资料"
+    166,
+    "发布与取回资料",
+    "Publishing and fetching replies"
    ]
   ],
-  "dur": "3:17"
+  "dur": "3:28",
+  "file_en": "DMS12-SideBySide-EN.mp4"
  },
  {
   "id": "dms13",
@@ -606,22 +713,27 @@
   "chapters": [
    [
     13,
-    "检测相似照片"
+    "检测相似照片",
+    "Detecting similar photos"
    ],
    [
-    55,
-    "用样本查找"
+    57,
+    "用样本查找",
+    "Searching by sample"
    ],
    [
-    118,
-    "电脑上的文件夹"
+    121,
+    "电脑上的文件夹",
+    "Folders on your computer"
    ],
    [
-    160,
-    "文件夹分组"
+    163,
+    "文件夹分组",
+    "Grouping a folder"
    ]
   ],
-  "dur": "3:20"
+  "dur": "3:25",
+  "file_en": "DMS13-Similar-EN.mp4"
  },
  {
   "id": "dms14",
@@ -634,22 +746,27 @@
   "chapters": [
    [
     11,
-    "文件夹问 AI"
+    "文件夹问 AI",
+    "Ask AI about a folder"
    ],
    [
-    78,
-    "单个文档提问"
+    81,
+    "单个文档提问",
+    "Asking about one document"
    ],
    [
-    95,
-    "图标视图"
+    100,
+    "图标视图",
+    "Icon view"
    ],
    [
-    115,
-    "弹出窗口"
+    120,
+    "弹出窗口",
+    "Pop-out window"
    ]
   ],
-  "dur": "2:47"
+  "dur": "2:55",
+  "file_en": "DMS14-AskAI-EN.mp4"
  },
  {
   "id": "dms15",
@@ -661,23 +778,28 @@
   "desc": "一张照片一段故事：用语音讲述每张照片背后的故事，用 AI 整理润色，再用数据手册的并排手册，一键生成“照片 + 故事”的传记或活动回忆录初稿。",
   "chapters": [
    [
-    13,
-    "一张照片一段故事"
+    14,
+    "一张照片一段故事",
+    "One photo, one story"
    ],
    [
-    37,
-    "语音讲述"
+    39,
+    "语音讲述",
+    "Telling it by voice"
    ],
    [
-    55,
-    "AI 润色"
+    58,
+    "AI 润色",
+    "Polishing with AI"
    ],
    [
-    84,
-    "生成传记初稿"
+    88,
+    "生成传记初稿",
+    "Making the first draft"
    ]
   ],
-  "dur": "2:24"
+  "dur": "2:29",
+  "file_en": "DMS15-Memoir-EN.mp4"
  }
 ];
 
@@ -691,6 +813,23 @@
   const fmt = (s) => { s = Math.floor(s); const m = Math.floor(s / 60), x = s % 60; return m + ":" + String(x).padStart(2, "0"); };
   if (BILIBILI) { $("biliLink").href = BILIBILI; $("bili").hidden = false; }
   let current = null;
+  // Narration language: the two files of an episode share one timeline, so switching keeps the time.
+  let lang = store.get("lang") || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+  const fileOf = (v) => (lang === "en" && v.file_en) ? v.file_en : v.file;
+  function showLang() {
+    for (const b of $("lang").children) b.classList.toggle("on", b.dataset.l === lang);
+    $("lang").hidden = !(current && current.file_en);
+  }
+  for (const b of $("lang").children) b.onclick = () => {
+    if (b.dataset.l === lang) return;
+    lang = b.dataset.l; store.set("lang", lang);
+    const t = video.currentTime, playing = !video.paused && !video.ended;
+    select(current, false, true);
+    video.addEventListener("loadedmetadata", () => {
+      if (t > 0) video.currentTime = t;
+      if (playing) video.play().catch(() => {});
+    }, { once: true });
+  };
 
   function renderList() {
     $("count").textContent = `${VIDEOS.length} episodes · 共 ${VIDEOS.length} 集`;
@@ -712,17 +851,18 @@
     }
   }
 
-  function select(v, autoplay) {
+  function select(v, autoplay, keepPlace) {
     current = v;
     const i = VIDEOS.indexOf(v);
     $("pno").textContent = v.no;
     $("ptitle").textContent = v.zh + " · " + v.en;
     $("pdesc").textContent = v.desc;
-    video.src = src(v.file);
+    video.src = src(fileOf(v));
     video.poster = src(v.poster);
-    $("dl").href = src(v.file);
+    $("dl").href = src(fileOf(v));
     const ch = $("chaps"); ch.textContent = "";
-    for (const [t, name] of v.chapters) {
+    for (const [t, zh, en] of v.chapters) {
+      const name = (lang === "en" && en) ? en : zh;
       const b = document.createElement("button");
       b.innerHTML = "<b></b><span></span>";
       b.querySelector("b").textContent = fmt(t); b.querySelector("span").textContent = name;
@@ -734,7 +874,9 @@
     document.title = v.no + " " + v.zh + " · DMS 教程";
     const p = store.get(v.id) || {};
     const box = $("resume");
-    if (p.t > 5 && !p.done) {
+    showLang();
+    if (keepPlace) { box.hidden = true; }
+    else if (p.t > 5 && !p.done) {
       $("resumeText").textContent = `You stopped at ${fmt(p.t)} · 上次看到 ${fmt(p.t)}`;
       box.hidden = false;
       $("resumeYes").onclick = () => { box.hidden = true; video.currentTime = p.t; video.play().catch(() => {}); };
